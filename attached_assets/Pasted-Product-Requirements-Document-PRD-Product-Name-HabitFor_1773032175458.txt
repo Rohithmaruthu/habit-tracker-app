@@ -1,0 +1,338 @@
+Product Requirements Document (PRD)
+Product Name
+
+HabitForge (Working Title)
+A minimal, motivating habit tracker web app.
+
+1. Objective
+
+Build a simple web-based habit tracking app where users can:
+
+Track daily habits
+
+See their progress visually
+
+Stay motivated with daily messages
+
+Complete habit challenges
+
+The app must be:
+
+Lightweight
+
+Easy to host on Replit free plan
+
+Minimal UI
+
+Fast and simple
+
+2. Target Users
+
+Students
+
+People trying to build daily routines
+
+Self-improvement enthusiasts
+
+People doing habit challenges (21 day / 30 day)
+
+3. Core Features (MVP)
+3.1 Authentication
+
+Users should be able to:
+
+Sign Up
+
+Log In
+
+Log Out
+
+Fields
+
+Signup:
+
+username
+
+email
+
+password
+
+Authentication should use simple session-based login.
+
+3.2 Habit Creation
+
+Users can create habits.
+
+Each habit includes:
+
+Habit name
+
+Type:
+
+Infinite Habit
+
+Challenge Habit
+
+Challenge duration (if challenge)
+
+Example: 7, 21, 30 days
+
+Example habits:
+
+Drink Water
+
+Workout
+
+Read 10 pages
+
+Meditate
+
+3.3 Daily Habit Tracker
+
+The tracker should show:
+
+Date	Habit 1	Habit 2	Habit 3
+Mar 10	✔	✖	✔
+Mar 11	☐	☐	☐
+
+Users can:
+
+Check habits as completed
+
+Update habits for past dates if needed
+
+The date should:
+
+Automatically update daily
+
+Allow manual change
+
+3.4 Challenge Mode
+
+For challenge habits, the tracker should show:
+
+Day	Date	Habit
+1	Mar 1	✔
+2	Mar 2	✔
+3	Mar 3	✖
+
+Example:
+
+30 Day Challenge
+
+Day numbers:
+
+1 → 30
+
+Also show:
+
+days completed
+
+streak
+
+3.5 Graphs (Progress Visualization)
+
+Simple charts showing:
+
+1️⃣ Habit completion rate
+2️⃣ Streak progress
+3️⃣ Weekly success
+
+Graphs:
+
+completion % chart
+
+weekly habit bar chart
+
+streak counter
+
+Use simple charts (e.g., Chart.js).
+
+3.6 Motivational System
+
+Each day the user sees a motivational message.
+
+Examples:
+
+Good day:
+
+“Great job. Discipline compounds.”
+
+Missed habit:
+
+“You missed yesterday. No excuses today.”
+
+Streak message:
+
+“3 day streak. Don't break the chain.”
+
+Messages should rotate randomly.
+
+3.7 Accountability System
+
+If user misses a habit:
+
+App message:
+
+“You skipped yesterday.
+Own it.
+Fix it today.”
+
+The system should:
+
+detect missed days
+
+show callout messages
+
+3.8 Clean Gamified UI
+
+Design principles:
+
+Minimal UI
+Clean
+Focus on habits
+
+Elements:
+
+Streak counter
+
+Habit checklist
+
+Progress bars
+
+Completion percentages
+
+Gamification ideas:
+
+streak fire icon
+
+progress bar
+
+completion badges
+
+4. Database Requirements
+
+All user data must be stored.
+
+Tables:
+
+Users
+field	type
+id	uuid
+username	string
+email	string
+password_hash	string
+Habits
+field	type
+id	uuid
+user_id	reference
+habit_name	string
+habit_type	infinite/challenge
+challenge_days	integer
+Habit Logs
+field	type
+id	uuid
+habit_id	reference
+date	date
+completed	boolean
+5. Recommended Tech Stack (Replit Friendly)
+
+Keep it simple.
+
+Backend
+
+Node.js
+Express
+
+Frontend
+
+HTML
+CSS
+Vanilla JS
+
+(or simple React later)
+
+Database
+
+SQLite
+
+Reason:
+
+lightweight
+
+works perfectly on Replit
+
+no external setup
+
+Charts
+
+Chart.js
+
+6. System Flow
+
+User flow:
+
+Signup
+↓
+Login
+↓
+Create habits
+↓
+Daily checklist
+↓
+Log completion
+↓
+View graphs + streaks
+↓
+Receive daily motivation
+
+7. Non-Functional Requirements
+
+The app should:
+
+load quickly
+
+work on mobile
+
+store data reliably
+
+support multiple users
+
+run on Replit free plan
+
+8. MVP Scope
+
+Must build first:
+
+✔ Authentication
+✔ Habit creation
+✔ Daily checklist
+✔ Habit logs
+✔ Basic graphs
+✔ Motivational messages
+
+9. Future Features (Post MVP)
+
+Habit streak leaderboard
+
+Habit sharing with friends
+
+Notifications
+
+Dark mode
+
+Mobile app
+
+AI habit coach
+
+10. Success Metrics
+
+Track:
+
+daily active users
+
+habits created per user
+
+streak length
+
+completion %
